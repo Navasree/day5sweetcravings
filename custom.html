@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Cake Studio | Sweet Cravings</title>
+  <meta name="description" content="Design and customize your dream cake online. Select cake size, sponge flavour, frosting, artisan toppings, and custom message with live pricing.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <span>✨ Custom cakes require 24 hours advance notice for perfection! Free delivery over ₹999.</span>
+    <span class="code-pill">SWEET15</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-container">
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v1a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 8H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2z"/><path d="M12 12v6"/><path d="M8 14h8"/></svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-name">Sweet <span>Cravings</span></span>
+            <span class="logo-tagline">Artisan Confectionery</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="nav-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="menu.html" class="nav-link">Bakery Menu</a>
+          <a href="custom.html" class="nav-link active">Design Cake</a>
+          <a href="about.html" class="nav-link">Our Story</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+
+        <!-- Navigation Actions -->
+        <div class="nav-actions">
+          <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="cart-counter">0</span>
+          </a>
+
+          <button type="button" class="mobile-toggle" aria-label="Toggle mobile menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="nav-overlay"></div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="menu.html" class="nav-link">Bakery Menu</a>
+    <a href="custom.html" class="nav-link active">Custom Cake Studio</a>
+    <a href="cart.html" class="nav-link">My Cart</a>
+    <a href="about.html" class="nav-link">About Sweet Cravings</a>
+    <a href="contact.html" class="nav-link">Contact & Hours</a>
+  </div>
+
+  <main>
+    <!-- Page Banner -->
+    <section class="page-banner">
+      <div class="container">
+        <h1 class="page-banner-title">Custom Cake Studio</h1>
+        <p class="page-banner-desc">Create your one-of-a-kind celebration cake. Choose your sponge, fillings, artisan frostings, and personalized piped chocolate message.</p>
+      </div>
+    </section>
+
+    <!-- Customizer Studio Section -->
+    <section class="section section-cream">
+      <div class="container">
+        <div class="custom-cake-grid">
+          
+          <!-- Sticky Visual Preview & Live Price -->
+          <div class="cake-preview-sticky">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--choco-dark); margin-bottom: 4px;">Live Cake Visualizer</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 20px;">Watch your cake adapt dynamically as you customize below</p>
+
+            <!-- Visual Stage -->
+            <div class="visual-cake-stage">
+              <div id="cakeVisualLayers" class="cake-svg-render">
+                <!-- SVG dynamically inserted by js/custom.js -->
+              </div>
+              <div class="piped-message-display" id="pipedMessageDisplay">"Happy Birthday!"</div>
+            </div>
+
+            <!-- Configuration Summary Spec -->
+            <div style="text-align: left; background: var(--cream-bg); border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px; font-size: 0.88rem; border: 1px solid var(--cream-border);">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: var(--text-muted);">Size & Servings:</span>
+                <strong id="summarySize" style="color: var(--choco-dark);">1.0 kg (Serves 8)</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: var(--text-muted);">Sponge Flavour:</span>
+                <strong id="summaryFlavour" style="color: var(--choco-dark);">Belgian Dark Chocolate</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: var(--text-muted);">Frosting:</span>
+                <strong id="summaryFrosting" style="color: var(--choco-dark);">Decadent Chocolate Ganache</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-muted);">Toppings:</span>
+                <strong id="summaryToppings" style="color: var(--choco-dark); text-align: right; max-width: 60%;">Organic Hand-Picked Berries</strong>
+              </div>
+            </div>
+
+            <!-- Dynamic Live Price -->
+            <div class="preview-price-box">
+              <span class="preview-price-label">Estimated Total Price:</span>
+              <span class="preview-total-price" id="previewTotalPrice">₹1,370</span>
+            </div>
+
+            <div style="margin-top: 20px;">
+              <button type="button" class="btn btn-primary btn-block btn-lg" id="addCustomCakeBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Add Customized Cake to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Configuration Controls Form -->
+          <div class="customizer-options">
+            
+            <!-- Step 1: Cake Size -->
+            <div class="custom-step-group">
+              <div class="step-label">
+                <span class="step-number">1</span>
+                <span>Select Cake Size & Weight</span>
+              </div>
+              <div class="options-pill-grid">
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeSize" value="0.5">
+                  <div class="option-pill">
+                    <strong>0.5 kg</strong>
+                    <span>Serves 3-4 &bull; ₹550</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeSize" value="1.0" checked>
+                  <div class="option-pill">
+                    <strong>1.0 kg</strong>
+                    <span>Serves 6-8 &bull; ₹950</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeSize" value="1.5">
+                  <div class="option-pill">
+                    <strong>1.5 kg</strong>
+                    <span>Serves 10-12 &bull; ₹1,350</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeSize" value="2.0">
+                  <div class="option-pill">
+                    <strong>2.0 kg</strong>
+                    <span>2-Tier &bull; ₹1,750</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeSize" value="3.0">
+                  <div class="option-pill">
+                    <strong>3.0 kg</strong>
+                    <span>Grand 2-Tier &bull; ₹2,600</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 2: Sponge Flavour -->
+            <div class="custom-step-group">
+              <div class="step-label">
+                <span class="step-number">2</span>
+                <span>Choose Cake Sponge Flavour</span>
+              </div>
+              <div class="options-pill-grid">
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFlavour" value="belgian-chocolate" checked>
+                  <div class="option-pill">
+                    <strong>Belgian Chocolate</strong>
+                    <span>+₹150</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFlavour" value="red-velvet">
+                  <div class="option-pill">
+                    <strong>Royal Red Velvet</strong>
+                    <span>+₹120</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFlavour" value="vanilla-bean">
+                  <div class="option-pill">
+                    <strong>Vanilla Bean</strong>
+                    <span>Standard (+₹0)</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFlavour" value="blueberry-bliss">
+                  <div class="option-pill">
+                    <strong>Blueberry Bliss</strong>
+                    <span>+₹180</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFlavour" value="black-forest">
+                  <div class="option-pill">
+                    <strong>Black Forest</strong>
+                    <span>+₹140</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFlavour" value="butterscotch">
+                  <div class="option-pill">
+                    <strong>Butterscotch Crunch</strong>
+                    <span>+₹130</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 3: Frosting Selection -->
+            <div class="custom-step-group">
+              <div class="step-label">
+                <span class="step-number">3</span>
+                <span>Choose Outer Frosting</span>
+              </div>
+              <div class="options-pill-grid">
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFrosting" value="ganache" checked>
+                  <div class="option-pill">
+                    <strong>Dark Ganache</strong>
+                    <span>+₹120</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFrosting" value="buttercream">
+                  <div class="option-pill">
+                    <strong>Vanilla Buttercream</strong>
+                    <span>Standard (+₹0)</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFrosting" value="cream-cheese">
+                  <div class="option-pill">
+                    <strong>Cream Cheese</strong>
+                    <span>+₹140</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFrosting" value="fresh-cream">
+                  <div class="option-pill">
+                    <strong>Whipped Fresh Cream</strong>
+                    <span>+₹80</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="radio" name="cakeFrosting" value="fondant">
+                  <div class="option-pill">
+                    <strong>Pastel Sugar Fondant</strong>
+                    <span>+₹200</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 4: Toppings Multi-select -->
+            <div class="custom-step-group">
+              <div class="step-label">
+                <span class="step-number">4</span>
+                <span>Select Artisan Toppings</span>
+              </div>
+              <div class="options-pill-grid">
+                <label class="option-radio-btn">
+                  <input type="checkbox" name="cakeToppings" value="fresh-berries" checked>
+                  <div class="option-pill">
+                    <strong>Fresh Berries</strong>
+                    <span>+₹150</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="checkbox" name="cakeToppings" value="macarons">
+                  <div class="option-pill">
+                    <strong>French Macarons</strong>
+                    <span>+₹180</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="checkbox" name="cakeToppings" value="gold-leaf">
+                  <div class="option-pill">
+                    <strong>24K Gold Leaf</strong>
+                    <span>+₹250</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="checkbox" name="cakeToppings" value="choco-curls">
+                  <div class="option-pill">
+                    <strong>Choco Curls</strong>
+                    <span>+₹80</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="checkbox" name="cakeToppings" value="roasted-nuts">
+                  <div class="option-pill">
+                    <strong>Almond Crunch</strong>
+                    <span>+₹120</span>
+                  </div>
+                </label>
+                <label class="option-radio-btn">
+                  <input type="checkbox" name="cakeToppings" value="sprinkles">
+                  <div class="option-pill">
+                    <strong>Rainbow Sprinkles</strong>
+                    <span>+₹50</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 5: Piped Custom Message -->
+            <div class="custom-step-group" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+              <div class="step-label">
+                <span class="step-number">5</span>
+                <span>Custom Message Inscription (Free)</span>
+              </div>
+              <input type="text" id="cakeMessageInput" class="custom-input" placeholder="e.g. Happy 25th Birthday Sarah!" maxlength="35" value="Happy Birthday!">
+              <small style="display: block; margin-top: 6px; color: var(--text-muted); font-size: 0.8rem;">
+                Our pastry chef will pipe this message on the cake in fine tempered chocolate.
+              </small>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="margin-bottom: 14px;">
+            <div class="logo-icon">🧁</div>
+            <div class="logo-text">
+              <span class="logo-name" style="color: #ffffff;">Sweet <span>Cravings</span></span>
+              <span class="logo-tagline" style="color: var(--pink-pastel);">Artisan Bakery</span>
+            </div>
+          </a>
+          <p>Handcrafting memories with pure cream, Belgian chocolate, and French pastry traditions. Every bite tells a sweet story.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="social-link" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="social-link" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Bakery Menu</a></li>
+            <li><a href="custom.html">Custom Cake Studio</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="about.html">About Our Kitchen</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Our Delights</h4>
+          <ul class="footer-links">
+            <li><a href="menu.html?category=birthday-cakes">Birthday Cakes</a></li>
+            <li><a href="menu.html?category=wedding-cakes">Wedding Cakes</a></li>
+            <li><a href="menu.html?category=cupcakes">Artisan Cupcakes</a></li>
+            <li><a href="menu.html?category=pastries">French Pastries</a></li>
+            <li><a href="menu.html?category=brownies">Fudge Brownies</a></li>
+            <li><a href="menu.html?category=cookies">Parisian Macarons</a></li>
+          </ul>
+        </div>
+
+        <div class="newsletter-box">
+          <h4 class="footer-title">Join Our Sweet Club</h4>
+          <p>Subscribe for secret recipes, weekend tasting invites, and 15% off your next celebration.</p>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required>
+            <button type="submit" class="btn btn-primary btn-sm">Join</button>
+          </form>
+          <div style="margin-top: 20px; font-size: 0.82rem; color: #c9b4a7;">
+            <strong>Bakery Hours:</strong> Mon - Sun: 8:00 AM - 10:30 PM
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Sweet Cravings Bakery Pvt. Ltd. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Allergen Info</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/custom.js"></script>
+</body>
+</html>
